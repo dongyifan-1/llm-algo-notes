@@ -12,6 +12,7 @@
 | `mkdocs.yml` | MkDocs Material 配置（导航、LaTeX、Mermaid） |
 | `.github/workflows/deploy.yml` | push 到 `main` 后自动构建并部署到 GitHub Pages |
 | `scripts/publish.sh` | 从 iCloud 知识库同步笔记并推送 |
+| `scripts/first-publish.sh` | 首次发布：建仓库、开启 Pages、推送（只需跑一次） |
 
 ## 本地预览
 
