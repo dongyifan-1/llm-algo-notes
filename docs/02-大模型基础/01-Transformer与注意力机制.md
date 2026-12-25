@@ -156,7 +156,7 @@ $$
 - LLaMA 系：**RoPE**，把位置“旋转”进 Q、K，使内积只依赖相对位置；
 - ALiBi：直接在注意力分数上加与距离成正比的负偏置。
 
-第 3 课专讲。
+详见 [第 4 课 位置编码：RoPE 与 ALiBi](03-位置编码-RoPE与ALiBi.md)。
 
 ## 7. 参数量与计算量
 
@@ -266,7 +266,7 @@ if __name__ == "__main__":
 
 ## 11. 自测题
 
-<details markdown="block"><summary>Q1：一个 32 层、GQA 8 组、$d_{head}=128$ 的模型，BF16 权重，上下文 8192，KV Cache 多大？</summary>
+<details markdown="block"><summary>Q1：一个 32 层、GQA 8 组、d_head=128 的模型，BF16 权重，上下文 8192，KV Cache 多大？</summary>
 
 每 token：$2\times32\times8\times128\times2\text{ B} = 131{,}072\text{ B} = 128\text{ KiB}$。
 8192 token：$128\text{ KiB}\times8192 = 1\text{ GiB}$。这是**单个请求**的大小；并发 32 个请求就是 32 GiB。
@@ -285,7 +285,7 @@ if __name__ == "__main__":
 
 </details>
 
-<details markdown="block"><summary>Q4：一层 $d=4096$、$d_{ff}=11008$、SwiGLU、MHA 的 Transformer，参数量大约多少？</summary>
+<details markdown="block"><summary>Q4：一层 d=4096、d_ff=11008、SwiGLU、MHA 的 Transformer，参数量大约多少？</summary>
 
 注意力 $4d^2 = 67.1\text{M}$；SwiGLU FFN $3 d d_{ff} = 3\times4096\times11008 = 135.3\text{M}$；合计约 **202M**（norm 的参数量可忽略）。若换成 GQA $g=8, h=32$，注意力降到 $2d^2 + 2d^2\cdot\frac{8}{32} = 2.5d^2 = 41.9\text{M}$。
 

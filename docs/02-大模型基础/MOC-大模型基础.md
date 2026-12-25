@@ -18,7 +18,7 @@ created: 2026-12-25
 |---|---|---|---|---|
 | 01 | [Transformer 与注意力机制](01-Transformer与注意力机制.md) | ✅ | 自注意力在算什么？MHA/MQA/GQA/MLA 差在哪？ | $QK^\top/\sqrt{d_k}$、因果掩码、KV Cache 公式、参数量估算 |
 | 02 | [生成与解码策略](02-生成与解码策略.md) | ✅ | 怎么从概率分布里挑 token？ | 贪婪、束搜索、温度、Top-K/Top-P、对比搜索、投机解码、DoLa |
-| 03 | 位置编码：RoPE 与 ALiBi | ⬜ | 没有位置编码会怎样？RoPE 为什么能表达相对位置？ | 正弦编码、可学习编码、RoPE 的旋转矩阵与相对性、ALiBi 偏置、RoPE 外推（NTK/YaRN） |
+| 03 | [位置编码：RoPE 与 ALiBi](03-位置编码-RoPE与ALiBi.md) | ✅ | 没有位置编码会怎样？RoPE 为什么能表达相对位置？ | 正弦编码、可学习编码、RoPE 的旋转矩阵与相对性、ALiBi 偏置、RoPE 外推（NTK/YaRN） |
 | 04 | 归一化、激活与残差：Pre-Norm / RMSNorm / SwiGLU | ⬜ | 深层网络为什么训得动？ | LayerNorm vs RMSNorm、Pre-Norm vs Post-Norm、SwiGLU vs GELU、残差与梯度流 |
 | 05 | MoE 与稀疏专家 | ⬜ | 总参数量 ≠ 激活参数量；路由怎么做？ | Top-K 路由、负载均衡损失、共享专家、DeepSeekMoE、Mixtral、训练与推理难点 |
 | 06 | 多模态模型：VLM / MLLM / VLA | ⬜ | 视觉如何接入语言模型？ | 视觉编码器（ViT/CLIP）、投影层、图文对齐、LLaVA 范式、VLA（视觉-语言-动作） |
@@ -29,7 +29,8 @@ created: 2026-12-25
 - 注意力：$\text{softmax}\big(QK^\top/\sqrt{d_k} + M\big)V$
 - KV Cache：$2 \times L \times n_{kv} \times d_{head} \times T \times \text{bytes}$
 - 单层参数：MHA $4d^2$ + SwiGLU $3dd_{ff}$；GQA 注意力 $2d^2 + 2d^2 g/h$
-- RoPE：对每对维度做二维旋转，角度 $m\theta_i$，$\theta_i = 10000^{-2i/d}$
+- RoPE：对每对维度做二维旋转，角度 $m\theta_i$，$\theta_i = 10000^{-2i/d}$；内积 $q^\top R_{n-m} k$ 只依赖相对位置
+- ALiBi：$\text{score}_{ij} = q_i\cdot k_j/\sqrt{d_k} - m_h(i-j)$，斜率 $m_h = 2^{-8h/H}$
 - RMSNorm：$x/\sqrt{\text{mean}(x^2)+\epsilon}\odot\gamma$
 - SwiGLU：$(\text{Swish}(xW_{gate})\odot xW_{up})W_{down}$
 
@@ -39,6 +40,7 @@ created: 2026-12-25
 - [ ] 现场算出 LLaMA-2 7B 在 4K 上下文下的 KV Cache（2 GiB）
 - [ ] 说出 MHA / MQA / GQA / MLA 各自的 K/V 头数与适用场景
 - [ ] 解释 $\sqrt{d_k}$、因果掩码、残差、Pre-Norm 的作用
+- [ ] 手推 RoPE 的相对性 $R_m^\top R_n = R_{n-m}$，并写出 ALiBi 偏置与斜率公式
 - [ ] 说清投机解码的接受-拒绝流程，并证明输出分布不变
 
 ## 资料
