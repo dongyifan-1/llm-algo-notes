@@ -1,0 +1,98 @@
+site_name: 大模型算法知识库
+site_description: 以 LLM-RL-Visualized 与 llm-action 为主线，系统学习大模型算法的 Markdown 笔记库
+site_url: https://dongyifan-1.github.io/llm-algo-notes/
+repo_url: https://github.com/dongyifan-1/llm-algo-notes
+repo_name: dongyifan-1/llm-algo-notes
+edit_uri: edit/main/docs/
+copyright: 大模型算法学习笔记 · 以公开论文与开源仓库为基础整理
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - search.highlight
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+nav:
+  - 首页: index.md
+  - 导航:
+      - 学习路线: 00-导航/学习路线.md
+      - 资料索引: 00-导航/资料索引.md
+      - 进度追踪: 00-导航/进度追踪.md
+      - 术语表: 00-导航/术语表.md
+      - 数学速查: 00-导航/数学速查.md
+  - 全景图:
+      - 第 1 课 · 大模型训练全景与算法地图: 01-全景图/01-大模型训练全景与算法地图.md
+  - 大模型基础:
+      - 模块地图: 02-大模型基础/MOC-大模型基础.md
+      - 第 2 课 · Transformer 与注意力机制: 02-大模型基础/01-Transformer与注意力机制.md
+      - 第 3 课 · 生成与解码策略: 02-大模型基础/02-生成与解码策略.md
+  - 预训练与微调:
+      - 模块地图: 03-预训练与微调/MOC-预训练与微调.md
+  - 强化学习基础:
+      - 模块地图: 04-强化学习基础/MOC-强化学习基础.md
+  - 对齐算法:
+      - 模块地图: 05-对齐算法/MOC-对齐算法.md
+  - 推理增强:
+      - 模块地图: 06-推理增强/MOC-推理增强.md
+  - 工程与效率:
+      - 模块地图: 07-工程与效率/MOC-工程与效率.md
+  - 前沿追踪:
+      - 模块地图: 08-前沿追踪/MOC-前沿追踪.md
+  - 复盘:
+      - 复习题库: 复盘/复习题库.md
+      - 错题本: 复盘/错题本.md
+  - 模板:
+      - 算法笔记模板: 模板/算法笔记模板.md
+      - 论文精读模板: 模板/论文精读模板.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
