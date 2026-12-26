@@ -627,4 +627,4 @@ $\text{score}_{ij}=q_i\cdot k_j/\sqrt{d_k}-m_h(i-j)$（$j\le i$，未来位置�
   - [YaRN（2023）](https://arxiv.org/abs/2309.00071)
   - [LongRoPE（2024）](https://arxiv.org/abs/2402.13753)
 - 博客：[The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)、[Hugging Face Blog: Extending the RoPE](https://huggingface.co/blog/rope-extrapolation)、[EleutherAI: Rotary Embeddings](https://blog.eleuther.ai/rotary-embeddings/)、[科学空间（苏剑林）](https://kexue.fm/) 的 RoPE 推导
-- 上一课：[第 3 课 生成与解码策略](02-生成与解码策略.md) · 下一课：归一化、激活与残差——Pre-Norm / RMSNorm / SwiGLU（`04-归一化激活与残差.md`，待写）
+- 上一课：[第 3 课 生成与解码策略](02-生成与解码策略.md) · 下一课：[第 5 课 归一化、激活与残差](04-归一化激活与残差.md)

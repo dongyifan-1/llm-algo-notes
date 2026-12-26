@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>预测下一个词元 · 大模型算法实验</title>
+<style>
+:root{--paper:#eef4fb;--ink:#122846;--muted:#526785;--blue:#214fc7;--tea:#08775f;--white:#fff;--line:#cbd8e9;--mono:"SFMono-Regular",Consolas,monospace;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit;cursor:pointer;accent-color:var(--blue);touch-action:manipulation}
+button{border:0;color:inherit;background:none;padding:0}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button:disabled{cursor:default;opacity:.65}
+main,header,footer{width:min(1080px,92%);margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid var(--line);padding:22px 0;font-weight:650;font-size:14px}
+header span{display:flex;align-items:center;gap:10px}
+a,.link{color:var(--blue);text-underline-offset:4px;font-weight:600}
+header a{text-decoration:none}
+h1,h2,p{margin:0}
+h1{text-wrap:balance;font:700 clamp(29px,3.6vw,46px)/1.3 var(--song);margin:34px 0 10px}
+h2{font-size:19px;line-height:1.45}
+p,.note,footer{color:var(--muted)}
+.intro{margin-bottom:24px}
+.board{display:grid;grid-template-columns:45% 55%;background:var(--white);box-shadow:0 8px 32px #12284609;border-radius:20px;overflow:hidden}
+.panel{min-width:0;padding:30px 34px}
+.panel+.panel{border-left:1px solid var(--line)}
+.note{font-size:14px;line-height:1.65;margin-top:6px}
+.tape{display:flex;align-items:center;gap:9px;margin:22px 0 12px;min-height:110px}
+.token{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:11px;font:700 41px/1.15 var(--song);height:108px;flex:1;min-width:0;background:var(--paper);border:2px solid transparent;border-radius:12px}
+.token small{font:500 12px/1.1 -apple-system,"PingFang SC",sans-serif}
+.token[aria-pressed=true]{background:var(--blue);color:white;box-shadow:0 4px 12px #214fc729}
+.token.target{background:#e2f5ef;color:var(--tea);border:2px dashed var(--tea)}
+.token.later{background:repeating-linear-gradient(-45deg,#f7fafd,#f7fafd 4px,#ebf1f8 4px,#ebf1f8 6px);color:var(--muted)}
+button.token:hover{border-color:var(--blue)}
+#context{min-height:50px}
+.loss{border-top:1px solid var(--line);margin:18px 0 12px;padding-top:18px}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+#loss{font:600 34px/1.45 var(--mono);letter-spacing:-1px}
+#formula{font:14px/1.65 var(--mono);color:var(--muted)}
+#curve{width:36%;height:64px;overflow:visible}
+.controls{display:flex;align-items:center;gap:22px;margin:16px 0 10px}
+.main{background:var(--blue);color:white;font-weight:650;padding:11px 24px;border-radius:10px}
+.main:hover{background:#153d9e}
+.link{font-size:14px}
+.link:hover{text-decoration:underline}
+#hint{min-height:46px}
+.chart{margin-top:22px}
+.bar-row{display:grid;grid-template-columns:68px 1fr 70px;gap:10px;align-items:center;margin:14px 0}
+.word{font-weight:650;font-size:20px}
+.word small{font-size:12px;margin-left:6px}
+.track{height:22px;border-radius:5px;background:var(--paper);position:relative}
+.fill{height:100%;background:var(--blue);border-radius:5px;transition:width .23s ease}
+.tick{position:absolute;height:30px;top:-4px;border-left:2px solid var(--ink);transition:left .23s ease}
+.value{text-align:right;font:600 15px var(--mono)}
+.correct{color:var(--tea)}.correct .fill{background:var(--tea)}
+.legend{display:flex;gap:5px 16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:17px}
+.legend span{display:flex;gap:7px;align-items:center}
+.legend i{display:inline-block;background:var(--blue);width:14px;height:10px;border-radius:2px}
+.legend span:last-child i{background:var(--ink);width:2px;height:15px;border-radius:0}
+.temp{padding:17px 20px;background:var(--paper);border-radius:13px}
+output{color:var(--blue);font:600 16px var(--mono)}
+input[type=range]{width:100%;margin:13px 0 6px;display:block}
+#explain{min-height:46px}
+details{font-size:15px;margin-top:20px}
+summary{font-weight:650;cursor:pointer;color:var(--blue)}
+details p{margin-top:10px}
+.guide{margin:26px 0;padding-left:20px;border-left:3px solid var(--tea)}
+.guide p{margin-top:6px}
+.quiz{padding:28px 32px;background:white;border-radius:18px}
+fieldset{border:none;border-top:1px solid var(--line);padding:14px 0 18px;margin:10px 0 0;min-width:0}
+legend{font-weight:600;float:left;width:100%;margin-bottom:6px}
+label.choice{display:inline-block;margin:2px 24px 2px 0;cursor:pointer;padding:5px 0}
+label.choice input{margin:0 7px 0 0}
+.feedback{font-size:14px;color:var(--blue)}
+.good{color:var(--tea)}
+#score{font-weight:600}
+footer{padding:26px 0;flex-wrap:wrap;font-size:14px}
+@media(max-width:860px){.board{grid-template-columns:1fr}.panel+.panel{border:0;border-top:1px solid var(--line)}.panel,.quiz{padding:24px}.tape{max-width:440px}#hint,#context,#explain{min-height:0}h1{margin-top:24px}}
+@media(max-width:500px){body{font-size:15px}.panel,.quiz{padding:21px 17px}.tape{gap:6px;margin:15px 0 10px;min-height:88px}.token{font-size:32px;height:88px}.token small{font-size:11px}.bar-row{gap:4px;grid-template-columns:56px 1fr 65px}.word{font-size:17px}.value{font-size:14px}.word small{margin-left:3px}header{font-size:13px;padding:16px 0}h2{font-size:17px}#curve{width:28%}.temp{padding:14px}.guide{padding-left:12px}.quiz>.row{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><span><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="#214fc7"><rect x="1" y="17" width="7" height="10" rx="2"/><rect x="10" y="3" width="7" height="24" rx="2"/><rect x="19" y="11" width="7" height="16" rx="2" fill="#08775f"/></svg>大模型算法学习　/　实验 01</span><a href="#quiz">课后自测</a></header>
+<main>
+<h1>模型如何预测下一个字？</h1>
+<p class="intro">样本是「我爱喝茶」。我们把一个字当作一个词元，词表里只有五个字。先猜一猜，模型最看好哪个字？</p>
+<div class="board">
+<section class="panel">
+<div class="row"><h2>选一个读到的位置</h2><button class="link" id="reset">全部重置</button></div>
+<p class="note">点前三个字切换位置。虚线框里是样本答案，模型看不到它。</p>
+<div class="tape" id="tape" role="group" aria-label="句中位置"></div>
+<p id="context" class="note"></p>
+<div class="loss row">
+<div><div class="kicker">当前位置的交叉熵损失</div><div id="loss"></div><div id="formula"></div></div>
+<svg id="curve" viewBox="0 0 130 64" role="img" aria-label="当前位置每次训练后的损失"></svg>
+</div>
+<div class="controls"><button class="main" id="train">训练一步</button><span id="steps" class="kicker"></span></div>
+<p class="note" id="hint" aria-live="polite"></p>
+</section>
+<section class="panel">
+<h2>下一个字的概率</h2>
+<p class="note">横条越长，采样越容易选到这个字。绿色标出了样本答案。</p>
+<div id="chart" class="chart"></div>
+<div class="legend"><span><i></i>当前采样概率</span><span><i></i>训练时的概率（温度为 1）</span></div>
+<div class="temp">
+<div class="row"><label for="temp"><strong>采样温度　</strong><output for="temp" id="tempValue">1.0</output></label><button class="link" id="unit">恢复为 1</button></div>
+<input type="range" min="0.2" max="2" step="0.1" value="1" id="temp">
+<p class="note" id="explain"></p>
+</div>
+<details><summary>查看计算过程与当前分数</summary>
+<p id="raw"></p><p>把每个分数除以温度，再取指数，最后除以所有指数之和，就得到了采样概率。训练始终取温度 1。</p>
+<p>这里把每个前缀的五个分数单独当作参数。训练一步时，用每个分数减去对应的概率，再给答案所在的分数加 1。真实模型会把这个梯度传回共享的网络参数。</p></details>
+</section>
+</div>
+<section class="guide"><h2>试一试，训练和调温度有什么不同？</h2>
+<p>先点「全部重置」，把温度调到 0.5，记下茶的采样概率和损失。恢复为 1，点一次「训练一步」。再把温度调到 0.5。哪一次改变了黑色刻度？</p>
+</section>
+<section class="quiz" id="quiz">
+<div class="row"><h2>换一句话再试</h2><span class="kicker">三个问题 · 可反复作答</span></div>
+<form id="questions"></form>
+<div class="row"><button class="main" type="submit" form="questions">检查答案</button><p id="score" aria-live="polite"></p></div>
+</section>
+</main>
+<footer><span>离线实验，刷新后重置。学习记录请写入笔记。</span><span>延伸阅读　<a href="https://github.com/changyeyu/LLM-RL-Visualized/blob/master/README.md#header-6">输出层原图</a>　<a href="https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html">交叉熵推导</a></span></footer>
+<script>
+const $=id=>document.getElementById(id), text="我爱喝茶", vocab="我爱喝水茶";
+const seed=[[1,6,1,1,1],[1,1,4,2,2],[1,1,1,5,2]];
+const softmax=(z,t=1)=>{const peak=Math.max(...z),e=z.map(x=>Math.exp((x-peak)/t)),total=e.reduce((a,b)=>a+b);return e.map(x=>x/total)};
+const pct=p=>(100*p).toFixed(2)+"%";
+const target=i=>vocab.indexOf(text[i+1]);
+const loss=i=>-Math.log(softmax(rows[i])[target(i)]);
+let pos,rows,history;
+function reset(){pos=2;rows=seed.map(row=>row.map(Math.log));history=rows.map((_,i)=>[loss(i)]);$("temp").value="1";render()}
+for(let i=0;i<4;i++){
+ const b=document.createElement(i<3?"button":"span");b.className="token";
+ if(i<3){b.onclick=()=>{pos=i;render()};b.setAttribute("aria-label","读到"+text.slice(0,i+1))}
+ $("tape").append(b);
+}
+for(const c of vocab){
+ const bar=document.createElement("div");bar.className="bar-row";
+ bar.innerHTML='<div class="word">'+c+'<small></small></div><div class="track"><div class="fill"></div><i class="tick"></i></div><div class="value"></div>';
+ $("chart").append(bar)
+}
+function render(){
+ const y=target(pos),z=rows[pos],p=softmax(z),t=Number($("temp").value),sample=softmax(z,t),h=history[pos],n=h.length-1;
+ const best=sample.indexOf(Math.max(...sample)),token=vocab[y];
+ Array.from($("tape").children).forEach((el,i)=>{
+   el.className="token"+(i===pos+1?" target":i>pos+1?" later":"");
+   if(i<3)el.setAttribute("aria-pressed",String(i===pos));
+   el.innerHTML=text[i]+"<small>"+(i<pos?"可见":i===pos?"读到这里":i===pos+1?"预测目标":"后文")+"</small>";
+ });
+ $("context").textContent="模型只读到「"+text.slice(0,pos+1)+"」。它给「"+token+"」的训练概率是 "+pct(p[y])+"。"+(best===y?"这也是当前概率最高的字。":"当前概率最高的是「"+vocab[best]+"」。");
+ $("steps").textContent="本位置已训练 "+n+" 步";
+ $("train").disabled=n>=20;$("train").textContent=n>=20?"已到 20 步":"训练一步";
+ $("loss").textContent=loss(pos).toFixed(4);
+ $("formula").textContent="−ln("+p[y].toFixed(4)+")";
+ $("raw").textContent="当前原始分数（logits）为 "+z.map((v,i)=>vocab[i]+" "+v.toFixed(3)).join("，")+"。";
+ $("hint").textContent=n?"上一步损失为 "+h[n-1].toFixed(4)+"，这一步降到 "+h[n].toFixed(4)+"。只更新了这个前缀的五个分数。":"答案的概率越低，损失就越大。训练一步，看看它会怎样变。";
+ const points=h.map((v,i)=>[5+120*i/Math.max(4,n),56-48*v/h[0]]);
+ $("curve").innerHTML='<path d="M4 3V57H128" stroke="#cbd8e9" fill="none"/><polyline fill="none" stroke="#08775f" stroke-width="2.5" points="'+points.map(q=>q.join(",")).join(" ")+'"/>'+points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.4" fill="#08775f"/>').join("");
+ Array.from($("chart").children).forEach((el,i)=>{
+  el.classList.toggle("correct",i===y);
+  el.querySelector("small").textContent=i===y?"目标":"";
+  el.querySelector(".fill").style.width=pct(sample[i]);
+  el.querySelector(".tick").style.left=pct(p[i]);
+  el.querySelector(".value").textContent=pct(sample[i]);
+  el.setAttribute("aria-label",vocab[i]+"，采样概率 "+pct(sample[i])+"，训练概率 "+pct(p[i]));
+ });
+ $("tempValue").textContent=t.toFixed(1);
+ $("explain").textContent=t===1?"现在两种概率相同。拖动滑块，观察横条和黑色刻度。":(t<1?"低温让概率更集中。":"高温让概率更平均。")+"「"+token+"」的采样概率为 "+pct(sample[y])+"。调温度不会改变训练损失。";
+}
+$("train").onclick=()=>{const p=softmax(rows[pos]),y=target(pos);rows[pos]=rows[pos].map((v,i)=>v-(p[i]-Number(i===y)));history[pos].push(loss(pos));render()};
+$("temp").oninput=render;$("unit").onclick=()=>{$("temp").value="1";render()};$("reset").onclick=reset;reset();
+const quiz=[
+ ["样本是「猫在睡觉」。读到「猫在」时，目标是哪个字？",["在","睡","觉"],1,"取前缀后紧跟的那个字。"],
+ ["目标字概率从 0.2 增为 0.4，单个位置的损失怎样变化？",["增加一倍","减半","减少 ln 2"],2,"新损失减旧损失等于 −ln(0.4 / 0.2)，所以减少了 0.6931。"],
+ ["哪种操作能让模型下次在温度 1 时仍给出不同的概率？",["临时降低采样温度","更新并保留模型参数","多抽一次样"],1,"调温度改变抽样规则，参数更新才会改变这里的原始分数。"]
+];
+const form=$("questions");
+quiz.forEach(([q,options],i)=>{
+ const field=document.createElement("fieldset");
+ field.innerHTML="<legend>"+(i+1)+". "+q+"</legend>"+options.map((v,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'">'+v+"</label>").join("")+'<p class="feedback"></p>';
+ form.append(field);
+});
+form.onchange=e=>{e.target.closest("fieldset").querySelector("p").textContent="";$("score").textContent=""};
+form.onsubmit=e=>{
+ e.preventDefault();let score=0;
+ quiz.forEach(([,options,key,why],i)=>{
+   const ans=form.elements["q"+i].value,ok=ans===String(key),feedback=form.children[i].querySelector("p");
+   feedback.classList.toggle("good",ok);if(ok)score++;
+   feedback.textContent=ans===""?"请先选一个答案。":(ok?"答对了。":"再想想，正确答案是「"+options[key]+"」。")+why;
+ });
+ $("score").textContent=score+" / 3　"+(score===3?"接下来可以学因果注意力。":"对照提示，再试一次。");
+};
+</script>
+</body>
+</html>
