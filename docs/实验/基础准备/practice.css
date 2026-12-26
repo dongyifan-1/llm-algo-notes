@@ -1,0 +1,30 @@
+.md-typeset .prep-answer {
+  padding: .85rem;
+  margin: .55rem 0;
+  background: var(--md-code-bg-color);
+  border-radius: .35rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.md-typeset .prep-answer label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.md-typeset .prep-answer input {
+  width: 7rem;
+  font-size: max(16px, .8rem);
+  padding: .35rem .55rem;
+  background: var(--md-default-bg-color);
+  border-radius: .22rem;
+  border: 1px solid var(--md-default-fg-color--light);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .prep-answer button {padding: .35rem .75rem;}
+.md-typeset .prep-answer output {flex-basis: 100%;}
+.md-typeset .prep-answer output:empty {display: none;}
+.md-typeset .prep-answer input:focus-visible,
+.md-typeset .prep-answer button:focus-visible {outline: 2px solid var(--md-accent-fg-color);outline-offset: 3px;}
