@@ -9,20 +9,22 @@ created: 2026-12-25
 # 强化学习基础（阶段 3 · 6 课）
 
 > **模块目标**：把 RL 的基本语言（MDP、回报、价值、优势、策略梯度）变成肌肉记忆——这是理解 PPO / GRPO / DPO 的地基。
-> **学完能做到**：手推 REINFORCE 与 GAE；解释 on-policy / off-policy；用 50 行代码写出 REINFORCE 解 CartPole。
+> **学完能做到**：手推 REINFORCE 与 GAE，解释同策略与离策略学习的区别，写出一个能从采样中学习的策略。可选挑战是把它用于 CartPole。
 > **为什么 LLM 学习者也要学**：PPO 的 clip、GAE 的优势估计、重要性采样、KL 约束、Actor-Critic 的四个模型，全部来自这里。跳过 RL 基础直接看 RLHF，只能背流程图。
 > 对应资料：LLM-RL-Visualized 第 6 部分 `#header-33`–`63`（RL 基础）、第 7 部分 `#header-64`–`75`（策略优化架构）；第 1 部分《策略梯度（PPO&GRPO 等）之根基》PDF 与 RL 算法图谱 PDF。
 
 ## 课程地图
 
+[40 课目录](../00-导航/课程与实验.md) · [第 14 课 · 马尔可夫决策、回报与价值函数](../04-强化学习基础/01-马尔可夫决策与价值.md) · [逐课自测](../复盘/逐课自测.md)
+
 | 课 | 主题 | 状态 | 核心问题 | 要点预告 |
 |---|---|---|---|---|
-| 01 | MDP、回报与价值函数 | ⬜ | 状态、动作、策略、回报、$V^\pi$、$Q^\pi$、优势各是什么？ | 马尔可夫链 vs MDP；$G_t=\sum\gamma^k r_{t+k}$；反向迭代算 $G_t$；$V^\pi$ 与 $Q^\pi$ 的定义与关系；$A^\pi=Q^\pi-V^\pi$；奖励 / 回报 / 价值三者的区别 |
-| 02 | 贝尔曼方程、蒙特卡洛与 TD | ⬜ | 怎么估计价值？MC 和 TD 差在哪？ | 贝尔曼期望/最优方程；MC 用整条轨迹回报、无偏高方差；TD(0) 自举、有偏低方差；TD 误差 $\delta_t$；多步 TD 与 TD(λ)；MC/TD/DP/穷举搜索的关系；策略评估与控制 |
-| 03 | 值函数方法：Q-learning / SARSA / DQN 家族 | ⬜ | 为什么 DQN 要经验回放和目标网络？高估问题是什么？ | on-policy（SARSA）vs off-policy（Q-learning）；$\epsilon$-贪婪与动态 $\epsilon$；DQN 两种输入输出结构；经验回放、目标网络；高估与“狗追尾巴”；Double DQN、Dueling、优先回放 |
-| 04 | 策略梯度与 REINFORCE | ⬜ | 为什么可以对“采样”求梯度？基线为什么不改变期望？ | 对数导数技巧；策略梯度定理；REINFORCE 算法；基线降低方差；确定性 vs 随机性策略；Value-Based vs Policy-Based |
-| 05 | Actor-Critic、优势函数与 GAE | ⬜ | 偏差-方差怎么权衡？GAE 的 γ 和 λ 各管什么？ | Actor 学策略、Critic 学价值；优势函数；TD 优势与 MC 优势；GAE 公式与反向递推、numpy 伪代码；TRPO 的直觉（信赖域）；从 AC 到 PPO 的演进 |
-| 06 | 连续控制与离策略：DPG / DDPG / TD3 / SAC | ⬜ | 确定性策略怎么求梯度？双 Q 和延迟更新解决什么？ | DPG；DDPG 的四个网络（Actor、Critic 及各自目标网络）；TD3 三招（截断双 Q、延迟更新、目标策略平滑）；SAC 最大熵；模仿学习 IL / 行为克隆 BC / 逆向 RL（选学）；MARL / MADDPG（选学） |
+| 01 | [MDP、回报与价值函数](01-马尔可夫决策与价值.md) | ⬜ | 状态、动作、策略、回报、$V^\pi$、$Q^\pi$、优势各是什么？ | 马尔可夫链 vs MDP；$G_t=\sum\gamma^k r_{t+k}$；反向迭代算 $G_t$；$V^\pi$ 与 $Q^\pi$ 的定义与关系；$A^\pi=Q^\pi-V^\pi$；奖励 / 回报 / 价值三者的区别 |
+| 02 | [贝尔曼方程、蒙特卡洛与 TD](02-贝尔曼方程与时序差分.md) | ⬜ | 怎么估计价值？MC 和 TD 差在哪？ | 贝尔曼期望/最优方程；MC 用整条轨迹回报、无偏高方差；TD(0) 自举、有偏低方差；TD 误差 $\delta_t$；多步 TD 与 TD(λ)；MC/TD/DP/穷举搜索的关系；策略评估与控制 |
+| 03 | [值函数方法：Q-learning / SARSA / DQN 家族](03-动作价值与DQN.md) | ⬜ | 为什么 DQN 要经验回放和目标网络？高估问题是什么？ | on-policy（SARSA）vs off-policy（Q-learning）；$\epsilon$-贪婪与动态 $\epsilon$；DQN 两种输入输出结构；经验回放、目标网络；高估与“狗追尾巴”；Double DQN、Dueling、优先回放 |
+| 04 | [策略梯度与 REINFORCE](04-策略梯度与REINFORCE.md) | ⬜ | 为什么可以对“采样”求梯度？基线为什么不改变期望？ | 对数导数技巧；策略梯度定理；REINFORCE 算法；基线降低方差；确定性 vs 随机性策略；Value-Based vs Policy-Based |
+| 05 | [Actor-Critic、优势函数与 GAE](05-价值网络与GAE.md) | ⬜ | 偏差-方差怎么权衡？GAE 的 γ 和 λ 各管什么？ | Actor 学策略、Critic 学价值；优势函数；TD 优势与 MC 优势；GAE 公式与反向递推、numpy 伪代码；TRPO 的直觉（信赖域）；从 AC 到 PPO 的演进 |
+| 06 | [连续控制与离策略：DPG / DDPG / TD3 / SAC](06-连续动作与离策略学习.md) | ⬜ | 确定性策略怎么求梯度？双 Q 和延迟更新解决什么？ | DPG；DDPG 的四个网络（Actor、Critic 及各自目标网络）；TD3 三招（截断双 Q、延迟更新、目标策略平滑）；SAC 最大熵；模仿学习 IL / 行为克隆 BC / 逆向 RL（选学）；MARL / MADDPG（选学） |
 
 ## 核心公式速记
 

@@ -17,13 +17,15 @@ created: 2026-12-25
 
 ## 课程地图
 
+[40 课目录](../00-导航/课程与实验.md) · [第 9 课 · 预训练目标与缩放定律](../03-预训练与微调/01-预训练目标与缩放定律.md) · [逐课自测](../复盘/逐课自测.md)
+
 | 课 | 主题 | 状态 | 核心问题 | 要点预告 |
 |---|---|---|---|---|
-| 01 | 预训练：目标、三阶段与 Scaling Law | ⬜ | 下一个 token 预测为什么能学出能力？ | 自回归分解；预训练三阶段（初期 / 长上下文中期 / 退火）；数据配比与课程学习；Scaling Law 与 Chinchilla（token ≈ 20×参数）；Scaling Law 的局限 |
-| 02 | SFT：交叉熵损失、数据打包 Packing、指令数据 | ⬜ | 何时只在回答位置计算损失？Packing 怎么重置位置？ | `labels` 把 prompt 置为 -100；loss mask；packing 时重置 position ids 与 block-diagonal 注意力掩码；指令数据来源与质量；多轮对话模板 |
-| 03 | PEFT 家族：BitFit / Prompt / Prefix / P-Tuning v2 / Adapter | ⬜ | 冻结主干、只训少量参数有哪几种思路？ | 加参数（Adapter、Prefix）、加输入（Prompt/P-Tuning）、选参数（BitFit）；各自参数量、推理延迟、适用场景 |
-| 04 | LoRA 家族：LoRA / AdaLoRA / QLoRA / DoRA | ⬜ | 低秩分解为什么有效？A/B 怎么初始化？α/r 是什么？ | $W_0+\frac{\alpha}{r}BA$；A 随机、B 零初始化；r、α、target_modules 怎么选；合并权重；QLoRA 的 NF4 + 双重量化 + 分页优化器；DoRA 幅度-方向分解；AdaLoRA 动态秩 |
-| 05 | 数据工程与知识蒸馏基础 | ⬜ | 数据怎么选、怎么配？蒸馏有哪几种？ | 预训练语料流程（收集、去重、过滤、选择、组合）；LESS / DEITA / MoDS / IFD 等数据筛选；响应蒸馏 vs logit 蒸馏；MiniLLM 反向 KL、GKD；灾难性遗忘 |
+| 01 | [预训练：目标、三阶段与 Scaling Law](01-预训练目标与缩放定律.md) | ⬜ | 下一个 token 预测为什么能学出能力？ | 自回归分解；预训练三阶段（初期 / 长上下文中期 / 退火）；数据配比与课程学习；Scaling Law 与 Chinchilla（token ≈ 20×参数）；Scaling Law 的局限 |
+| 02 | [SFT：交叉熵损失、数据打包 Packing、指令数据](02-SFT与数据拼接.md) | ⬜ | 何时只在回答位置计算损失？Packing 怎么重置位置？ | `labels` 把 prompt 置为 -100；loss mask；packing 时重置 position ids 与 block-diagonal 注意力掩码；指令数据来源与质量；多轮对话模板 |
+| 03 | [PEFT 家族：BitFit / Prompt / Prefix / P-Tuning v2 / Adapter](03-参数高效微调.md) | ⬜ | 冻结主干、只训少量参数有哪几种思路？ | 加参数（Adapter、Prefix）、加输入（Prompt/P-Tuning）、选参数（BitFit）；各自参数量、推理延迟、适用场景 |
+| 04 | [LoRA 家族：LoRA / AdaLoRA / QLoRA / DoRA](04-LoRA与量化微调.md) | ⬜ | 低秩分解为什么有效？A/B 怎么初始化？α/r 是什么？ | $W_0+\frac{\alpha}{r}BA$；A 随机、B 零初始化；r、α、target_modules 怎么选；合并权重；QLoRA 的 NF4 + 双重量化 + 分页优化器；DoRA 幅度-方向分解；AdaLoRA 动态秩 |
+| 05 | [数据工程与知识蒸馏基础](05-数据配比与蒸馏.md) | ⬜ | 数据怎么选、怎么配？蒸馏有哪几种？ | 预训练语料流程（收集、去重、过滤、选择、组合）；LESS / DEITA / MoDS / IFD 等数据筛选；响应蒸馏 vs logit 蒸馏；MiniLLM 反向 KL、GKD；灾难性遗忘 |
 
 ## 核心公式速记
 

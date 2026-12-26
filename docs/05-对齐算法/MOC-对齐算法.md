@@ -18,15 +18,17 @@ created: 2026-12-25
 
 ## 课程地图
 
+[40 课目录](../00-导航/课程与实验.md) · [第 20 课 · RLHF 与 Bradley–Terry 奖励模型](../05-对齐算法/01-偏好数据与奖励模型.md) · [逐课自测](../复盘/逐课自测.md)
+
 | 课 | 主题 | 状态 | 核心问题 | 要点预告 |
 |---|---|---|---|---|
-| 01 | RLHF 全景与奖励模型（Bradley–Terry） | ⬜ | 人类偏好如何变成一个可优化的标量奖励？ | RLHF 两阶段式流程（SFT → RM → PPO）；RM 结构（共享底座 + 替换为 Reward Head）；RM 输入输出；预测偏差与对比式负对数似然；偏好数据收集；RM 训练 |
-| 02 | PPO 原理：从 TRPO 到 PPO-Clip | ⬜ | 重要性采样、信任域、clip 为什么能限制更新幅度？ | 重要性采样比率 $r_t(\theta)$；TRPO 的 KL 约束与共轭梯度（了解）；PPO-Penalty vs PPO-Clip；正优势时为何上侧截断，负优势时为何下侧截断；熵正则与价值损失；PPO 伪代码（KL 惩罚、clip、熵、value loss） |
-| 03 | PPO 用于 LLM：四模型、KL 惩罚、Value Head、GAE | ⬜ | 语言模型的“状态/动作/回合”是什么？KL 怎么逐 token 算？ | 语言模型的 RL 建模（动作=下一个 token、状态=prompt+已生成、回合=一条回答）；四种模型（Actor、Critic、Reward、Reference）的结构与初始化；共享底座 + LoRA 动态组装；双头价值模型 `AutoModelForCausalLMWithValueHead`；逐 token 奖励（KL 惩罚 + 最终 RM 分数）；KL 估计量；GAE 在 token 序列上的计算；PPO 更新过程 |
-| 04 | DPO 与变体：IPO / KTO / ORPO / SimPO | ⬜ | 为什么可以不要奖励模型？β 控制什么？ | 从 KL 正则目标推导闭式最优策略；隐式奖励 $\beta\log(\pi_\theta/\pi_{ref})$；DPO 损失与梯度直觉（优选相对落选的隐式奖励差越小，权重越大）；β 的影响；DPO 训练全景图（策略模型与参考模型）；IPO 平方损失、KTO 二元标签、ORPO 合并 SFT、SimPO 无参考模型 |
-| 05 | GRPO 与 RLOO / ReMax | ⬜ | 去掉 Critic，用什么代替 GAE？ | 同一问题采样 $G$ 条回答；组内标准化优势 $\hat A_i=(r_i-\bar r)/\text{std}(r)$；GRPO 目标（token 级比率 + clip + KL）；RLOO 的留一基线；ReMax 用贪心奖励作基线；与 PPO 的显存对比 |
-| 06 | RLVR 与 DeepSeek-R1 配方 | ⬜ | 可验证奖励 + 格式奖励怎么设计？R1-Zero → R1 改了什么？ | RLVR 定义（规则/程序验证的奖励）；DeepSeek-R1-Zero：纯 RL、GRPO、规则奖励（答案正确 + 格式）、无 SFT 冷启动；R1：冷启动 SFT → 推理 RL → 拒绝采样 + SFT → 全场景 RL；R1 蒸馏到小模型；Tülu 3 的 RLVR 配方 |
-| 07 | RLAIF、Constitutional AI、RBR 与 2025–2026 新变体 | ⬜ | AI 反馈如何替代人类反馈？新变体各自修了什么？ | RLAIF 与 RLHF 的区别；Anthropic 宪法 AI（批评-修订 → AI 反馈 RM → RLAIF）；OpenAI RBR（规则奖励用于安全对齐）；DAPO（Clip-Higher、动态采样、token 级损失、过长惩罚）；Dr. GRPO（去长度与 std 归一化偏置）；GSPO（序列级比率）；Kimi k1.5 / VAPO / PRIME 一句话定位 |
+| 01 | [RLHF 全景与奖励模型（Bradley–Terry）](01-偏好数据与奖励模型.md) | ⬜ | 人类偏好如何变成一个可优化的标量奖励？ | RLHF 两阶段式流程（SFT → RM → PPO）；RM 结构（共享底座 + 替换为 Reward Head）；RM 输入输出；预测偏差与对比式负对数似然；偏好数据收集；RM 训练 |
+| 02 | [PPO 原理：从 TRPO 到 PPO-Clip](02-PPO裁剪目标.md) | ⬜ | 重要性采样、信任域、clip 为什么能限制更新幅度？ | 重要性采样比率 $r_t(\theta)$；TRPO 的 KL 约束与共轭梯度（了解）；PPO-Penalty vs PPO-Clip；正优势时为何上侧截断，负优势时为何下侧截断；熵正则与价值损失；PPO 伪代码（KL 惩罚、clip、熵、value loss） |
+| 03 | [PPO 用于 LLM：四模型、KL 惩罚、Value Head、GAE](03-语言模型的PPO训练.md) | ⬜ | 语言模型的“状态/动作/回合”是什么？KL 怎么逐 token 算？ | 语言模型的 RL 建模（动作=下一个 token、状态=prompt+已生成、回合=一条回答）；四种模型（Actor、Critic、Reward、Reference）的结构与初始化；共享底座 + LoRA 动态组装；双头价值模型 `AutoModelForCausalLMWithValueHead`；逐 token 奖励（KL 惩罚 + 最终 RM 分数）；KL 估计量；GAE 在 token 序列上的计算；PPO 更新过程 |
+| 04 | [DPO 与变体：IPO / KTO / ORPO / SimPO](04-DPO与偏好优化.md) | ⬜ | 为什么可以不要奖励模型？β 控制什么？ | 从 KL 正则目标推导闭式最优策略；隐式奖励 $\beta\log(\pi_\theta/\pi_{ref})$；DPO 损失与梯度直觉（优选相对落选的隐式奖励差越小，权重越大）；β 的影响；DPO 训练全景图（策略模型与参考模型）；IPO 平方损失、KTO 二元标签、ORPO 合并 SFT、SimPO 无参考模型 |
+| 05 | [GRPO 与 RLOO / ReMax](05-GRPO与组内基线.md) | ⬜ | 去掉 Critic，用什么代替 GAE？ | 同一问题采样 $G$ 条回答；组内标准化优势 $\hat A_i=(r_i-\bar r)/\text{std}(r)$；GRPO 目标（token 级比率 + clip + KL）；RLOO 的留一基线；ReMax 用贪心奖励作基线；与 PPO 的显存对比 |
+| 06 | [RLVR 与 DeepSeek-R1 配方](06-可验证奖励与R1.md) | ⬜ | 可验证奖励 + 格式奖励怎么设计？R1-Zero → R1 改了什么？ | RLVR 定义（规则/程序验证的奖励）；DeepSeek-R1-Zero：纯 RL、GRPO、规则奖励（答案正确 + 格式）、无 SFT 冷启动；R1：冷启动 SFT → 推理 RL → 拒绝采样 + SFT → 全场景 RL；R1 蒸馏到小模型；Tülu 3 的 RLVR 配方 |
+| 07 | [RLAIF、Constitutional AI、RBR 与 2025–2026 新变体](07-AI反馈与策略更新.md) | ⬜ | AI 反馈如何替代人类反馈？新变体各自修了什么？ | RLAIF 与 RLHF 的区别；Anthropic 宪法 AI（批评-修订 → AI 反馈 RM → RLAIF）；OpenAI RBR（规则奖励用于安全对齐）；DAPO（Clip-Higher、动态采样、token 级损失、过长惩罚）；Dr. GRPO（去长度与 std 归一化偏置）；GSPO（序列级比率）；Kimi k1.5 / VAPO / PRIME 一句话定位 |
 
 ## 对齐算法横向对比
 

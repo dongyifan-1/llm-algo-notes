@@ -16,14 +16,16 @@ created: 2026-12-25
 
 ## 课程地图
 
+[40 课目录](../00-导航/课程与实验.md) · [第 32 课 · 数值格式、舍入误差与混合精度](../07-工程与效率/01-数值格式与混合精度.md) · [逐课自测](../复盘/逐课自测.md)
+
 | 课 | 主题 | 状态 | 核心问题 | 要点预告 |
 |---|---|---|---|---|
-| 01 | 数值格式与混合精度 | ⬜ | FP32 / TF32 / BF16 / FP16 / FP8 / INT8 / INT4 的取舍 | 浮点位布局（符号/指数/尾数）；BF16 范围大、FP16 精度高；混合精度训练 + loss scaling；FP8 E4M3/E5M2；量化基本概念（对称/非对称、per-tensor/per-channel/per-group） |
-| 02 | 显存与计算优化：梯度累积、激活重计算、FlashAttention | ⬜ | 用时间换空间；IO-aware 的注意力 | 训练显存构成（参数、梯度、优化器状态、激活）；梯度累积模拟大 batch；Gradient Checkpointing 与全量重计算；FlashAttention 分块 + 在线 softmax，不落盘 $T\times T$ 矩阵；FlashAttention-2 的改进 |
-| 03 | 分布式并行：DP / TP / PP / SP / EP 与 ZeRO / FSDP | ⬜ | 3D 并行怎么切？ZeRO 三阶段各切什么？ | 数据并行；张量并行（Megatron 按行/列切矩阵乘）；流水线并行（GPipe、1F1B、micro-batch）；序列并行；专家并行；ZeRO-1/2/3 与 FSDP；通信量估算；Megatron-DeepSpeed 组合；MoE 并行 |
-| 04 | 推理优化 I：KV Cache、PagedAttention、Continuous Batching、Chunked Prefill | ⬜ | 显存碎片与批处理调度 | Prefill vs Decode（计算密集 vs 显存带宽密集）；KV Cache 显存与碎片；PagedAttention（分页、块表、按需分配）；Continuous Batching；Chunked Prefill；Prefix Caching / RadixAttention；vLLM、SGLang |
-| 05 | 推理优化 II：投机解码、Flash Decoding、MoE 推理 | ⬜ | 解码阶段是显存带宽瓶颈，怎么破？ | 投机解码回顾（见 [第 3 课](../02-大模型基础/02-生成与解码策略.md)）；Flash Decoding（沿 KV 维度并行）；MoE 推理的负载不均与专家卸载；Offload；KV Cache 量化（KIVI） |
-| 06 | 模型压缩：量化、剪枝、蒸馏 | ⬜ | 训练后量化怎么做？剪枝剪什么？蒸馏怎么选损失？ | 量化：LLM.int8()（离群值混合精度）、GPTQ（逐层二阶误差补偿）、AWQ（保护显著通道）、SmoothQuant（激活难度迁移到权重）、FP8/FP4、QuaRot；剪枝：SparseGPT / Wanda（非结构化）、LLM-Pruner / SliceGPT（结构化）；蒸馏：logit 蒸馏、响应蒸馏、MiniLLM（反向 KL）、GKD |
+| 01 | [数值格式与混合精度](01-数值格式与混合精度.md) | ⬜ | FP32 / TF32 / BF16 / FP16 / FP8 / INT8 / INT4 的取舍 | 浮点位布局（符号/指数/尾数）；BF16 范围大、FP16 精度高；混合精度训练 + loss scaling；FP8 E4M3/E5M2；量化基本概念（对称/非对称、per-tensor/per-channel/per-group） |
+| 02 | [显存与计算优化：梯度累积、激活重计算、FlashAttention](02-梯度累积与FlashAttention.md) | ⬜ | 用时间换空间；IO-aware 的注意力 | 训练显存构成（参数、梯度、优化器状态、激活）；梯度累积模拟大 batch；Gradient Checkpointing 与全量重计算；FlashAttention 分块 + 在线 softmax，不落盘 $T\times T$ 矩阵；FlashAttention-2 的改进 |
+| 03 | [分布式并行：DP / TP / PP / SP / EP 与 ZeRO / FSDP](03-分布式并行与ZeRO.md) | ⬜ | 3D 并行怎么切？ZeRO 三阶段各切什么？ | 数据并行；张量并行（Megatron 按行/列切矩阵乘）；流水线并行（GPipe、1F1B、micro-batch）；序列并行；专家并行；ZeRO-1/2/3 与 FSDP；通信量估算；Megatron-DeepSpeed 组合；MoE 并行 |
+| 04 | [推理优化 I：KV Cache、PagedAttention、Continuous Batching、Chunked Prefill](04-推理缓存与批处理.md) | ⬜ | 显存碎片与批处理调度 | Prefill vs Decode（计算密集 vs 显存带宽密集）；KV Cache 显存与碎片；PagedAttention（分页、块表、按需分配）；Continuous Batching；Chunked Prefill；Prefix Caching / RadixAttention；vLLM、SGLang |
+| 05 | [推理优化 II：投机解码、Flash Decoding、MoE 推理](05-投机解码与并行推理.md) | ⬜ | 解码阶段是显存带宽瓶颈，怎么破？ | 投机解码回顾（见 [第 3 课](../02-大模型基础/02-生成与解码策略.md)）；Flash Decoding（沿 KV 维度并行）；MoE 推理的负载不均与专家卸载；Offload；KV Cache 量化（KIVI） |
+| 06 | [模型压缩：量化、剪枝、蒸馏](06-量化剪枝与蒸馏.md) | ⬜ | 训练后量化怎么做？剪枝剪什么？蒸馏怎么选损失？ | 量化：LLM.int8()（离群值混合精度）、GPTQ（逐层二阶误差补偿）、AWQ（保护显著通道）、SmoothQuant（激活难度迁移到权重）、FP8/FP4、QuaRot；剪枝：SparseGPT / Wanda（非结构化）、LLM-Pruner / SliceGPT（结构化）；蒸馏：logit 蒸馏、响应蒸馏、MiniLLM（反向 KL）、GKD |
 
 ## 关键速查表
 
