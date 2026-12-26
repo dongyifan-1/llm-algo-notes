@@ -11,6 +11,8 @@ review: 2026-12-26
 
 # 第 2 课 · Transformer 与注意力机制
 
+**配套教材**　[第 2 章 分词与嵌入](../教材/ch02.md) · [第 4 章 注意力](../教材/ch04.md) · [第 5 章 多头变体](../教材/ch05.md) · [全书目录](../00-导航/学习路线.md)
+
 > 一句话：自注意力就是一个可学习的、带权重的“查字典”；现代 LLM = Decoder-Only Transformer + 一堆小改进。
 > 对应资料：LLM-RL-Visualized 第 2 部分 `#header-3`–`8`（LLM 结构、输入输出层）、第 10 部分 `#header-102`–`121`（MHA/GQA/MQA/MLA）。
 

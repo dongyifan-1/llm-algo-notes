@@ -1,0 +1,60 @@
+/* Small, interactive worked example, with the same axes on every page. */
+:root {
+  --book-ink: #11334a; --book-aqua: #00756f; --book-paper: #f1f7f9;
+  --book-fade: #41576a; --book-mark: #bb4927; --book-wash: #d9f2ee;
+  --book-serif: "Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --book-numbers: ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+[data-md-color-scheme="slate"]{
+  --book-ink:#e6f5ff;--book-aqua:#6ee1cd;--book-paper:#20323f;
+  --book-fade:#c1d5e3;--book-mark:#ffa788;--book-wash:#1d4949;
+}
+[data-md-color-primary] {
+  --md-primary-fg-color:#11334a;
+  --md-typeset-a-color: var(--book-aqua);
+  --md-accent-fg-color: var(--book-mark);
+}
+.md-typeset h1 {color: var(--book-ink); font: bold 1.6rem/1.42 var(--book-serif); letter-spacing:.025em; margin-bottom:.65em}
+.md-typeset h2 {font-weight:650; font-size:1.15rem; color: var(--book-ink)}
+.md-typeset .headerlink {font-family:var(--book-numbers)}
+.md-typeset p,.md-typeset li {line-height:1.82}
+.md-typeset .book-actions a,.md-typeset .study-notes button,.md-typeset .loss-presets button {cursor:pointer;border-radius:.32rem; font-weight:600; display:inline-block; padding:.42rem .68rem; font-size:.72rem; line-height:1.4;border:1px solid var(--book-aqua);color:var(--book-aqua)}
+.md-typeset .book-actions a:first-child,.md-typeset .study-notes button:first-of-type,.md-typeset .loss-presets button[aria-pressed=true] {background:var(--book-aqua);color:var(--md-default-bg-color)}
+.md-typeset .book-actions a:hover,.md-typeset .study-notes button:hover,.md-typeset .loss-presets button:hover {box-shadow:0 0 0 2px var(--book-aqua)}
+.md-typeset :is(.book-actions,.loss-demo,.study-notes) :focus-visible {outline:3px solid var(--book-mark);outline-offset:3px}
+.md-typeset .book-actions p,.loss-presets{display:flex;flex-wrap:wrap;gap:.45rem}
+.md-typeset .loss-demo:not(:empty){display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:1.1rem;background:var(--book-paper);color:var(--book-ink);padding:1rem 1.15rem 1.05rem;border-radius:.55rem;margin:.85rem 0}
+.loss-kicker,.loss-controls label,.loss-chart>div{font-size:.7rem;font-weight:600;color:var(--book-fade)}
+.loss-line {font: bold 1.37rem/1.8 var(--book-serif);letter-spacing:.055em;margin:.3rem 0 .65rem}
+.loss-line span{color:var(--book-aqua);border-bottom:2px solid;padding:.08rem .18rem;background:var(--book-wash)}
+.loss-controls label{display:block}
+.loss-controls b,.loss-chart output{float:right;color:var(--book-mark);font: 700 .87rem/1.2 var(--book-numbers)}
+.loss-controls input {display:block;width:100%;cursor:pointer;accent-color:var(--book-aqua);height:1.65rem;margin:.08rem 0 .25rem}
+.md-typeset .loss-presets button{padding:.36rem .48rem;font-size:.65rem}
+.loss-chart svg {display:block;width:100%;margin-top:.36rem;max-height:9rem}
+.loss-chart text{fill:var(--book-fade);font:.53rem var(--book-numbers)}
+.loss-chart path {stroke:var(--book-fade);stroke-width:.7;fill:none}
+.loss-chart .grid {opacity:.28}
+.loss-chart .curve {stroke:var(--book-aqua);stroke-width:2.4}
+.loss-chart .guide {stroke:var(--book-mark);stroke-width:1;stroke-dasharray:4 3}
+.loss-chart circle {fill:var(--book-mark);stroke:var(--book-paper);stroke-width:1.6}
+.md-typeset .study-notes:not(:empty){padding:1rem;background:var(--book-paper);border-radius:.5rem}
+.study-notes select,.study-notes textarea{display:block;background:var(--md-default-bg-color);border:1px solid var(--book-fade);width:100%;font:inherit;font-size:max(.8rem,16px);color:var(--book-ink);margin:.25rem 0 .7rem;padding:.4rem;resize:vertical;border-radius:.23rem}
+.study-notes output {display:block;margin-top:.4rem;font-size:.72rem}
+.md-typeset .study-notes button{margin:.1rem .24rem .2rem 0}
+.md-typeset .book-parts li a{margin-top:.15rem}
+.md-typeset .book-parts > ul {list-style:none;margin:.6rem 0}
+.md-typeset .book-parts > ul > li {border-bottom:1px solid var(--md-default-fg-color--lightest); padding:.48rem 0; margin:0;line-height:1.9}
+.book-parts li strong{display:block;font-weight:650;color:var(--book-ink)}
+.book-parts li a{white-space:nowrap; display:inline-block; margin-right:.6rem;font-size:.73rem}
+.md-typeset a[id]{scroll-margin-top:5rem}
+@media(max-width: 620px){
+  .md-typeset h1{font-size:1.27rem}
+  .md-typeset table:not([class]) :is(th,td){min-width:2.95rem;padding:.52rem .45rem}
+  .md-typeset table:not([class]) :is(th,td):first-child{padding-left:.55rem}
+  .md-typeset .loss-demo:not(:empty){grid-template-columns:1fr;gap:.8rem;padding:.76rem .88rem}
+  .loss-line{margin:.14rem 0 .4rem}
+  .loss-chart svg{max-height:6.4rem}
+  .md-typeset .loss-presets button{padding:.42rem .52rem}
+}
+@media print{.md-typeset .study-notes,.loss-controls input,.loss-presets{display:none}}

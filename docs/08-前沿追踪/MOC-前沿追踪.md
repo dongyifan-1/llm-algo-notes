@@ -8,6 +8,10 @@ created: 2026-12-25
 
 # 前沿追踪（阶段 8 · 持续）
 
+[全书目录](../00-导航/学习路线.md)　[论文复现](../教材/ch26.md)
+
+本页沿用原讲义的模块内编号。全书按章阅读，练习按[主课总课号](../00-导航/课程与实验.md)查找。
+
 > 目标：每月读 2–3 篇新论文，用 [论文精读模板](../模板/论文精读模板.md) 记录；只追和自己当前阶段相关的，不追热点名词。
 > 说明：下面的“2025–2026 动态”来自 2026-12-25 的公开检索（[llm-stats 综述](https://llm-stats.com/blog/research/post-training-techniques-2026)、[HF Blog: How frontier models train on outcomes in 2026](https://huggingface.co/blog/sergiopaniego/agentic-rl-2026)、[Awesome-RL-for-LRMs](https://github.com/TsinghuaC3I/Awesome-RL-for-LRMs)）。部分页面的日期元数据不可靠，**以 arXiv 原始页面为准**。
 

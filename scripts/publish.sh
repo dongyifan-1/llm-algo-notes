@@ -15,13 +15,24 @@ fi
 
 echo "==> 同步笔记：$VAULT -> $REPO/docs"
 rsync -a --delete \
-  --exclude '.git' --exclude '.obsidian' --exclude '.DS_Store' \
+  --exclude '.*' --exclude '__pycache__' --exclude '个人记录/' --exclude '*草案*.md' \
+  --exclude '00-导航/进度追踪.md' --exclude '复盘/错题本.md' \
+  --exclude '复盘/第一周实验记录.md' --exclude '复盘/基础准备记录.md' \
   --exclude 'README.md' --exclude 'index.md' --exclude 'javascripts' \
   "$VAULT/" "$REPO/docs/"
 cp "$VAULT/README.md" "$REPO/docs/index.md"
 
 cd "$REPO"
-git add -A
+# The public home page uses MkDocs' index.md. Keep the Obsidian links local.
+python3 - <<'PY'
+from pathlib import Path
+for page in Path('docs').rglob('*.md'):
+    source = page.read_text(encoding='utf-8')
+    public = source.replace('](../README.md)', '](../index.md)')
+    if public != source:
+        page.write_text(public, encoding='utf-8')
+PY
+git add -A -- docs mkdocs.yml README.md overrides scripts
 if git diff --cached --quiet; then
   echo "==> 笔记没有变化，无需提交"
   exit 0
